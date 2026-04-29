@@ -53021,7 +53021,8 @@ async function run() {
     try {
         // Get inputs
         const kimiApiKey = core.getInput('kimi_api_key', { required: true });
-        const kimiBaseUrl = core.getInput('kimi_base_url') || undefined;
+        const rawBaseUrl = core.getInput('kimi_base_url').trim();
+        const kimiBaseUrl = rawBaseUrl ? rawBaseUrl.replace(/\/+$/, '') : undefined;
         const githubToken = core.getInput('github_token');
         const model = core.getInput('model') || 'kimi-k2.5';
         const failOn = (core.getInput('fail_on') || 'critical');
