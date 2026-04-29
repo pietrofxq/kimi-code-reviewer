@@ -8,8 +8,12 @@ branding:
 
 inputs:
   kimi_api_key:
-    description: 'Moonshot AI API key (from platform.moonshot.ai)'
+    description: 'Moonshot AI API key (from platform.moonshot.ai or platform.moonshot.cn — must match kimi_base_url)'
     required: true
+  kimi_base_url:
+    description: 'Moonshot API base URL. Use https://api.moonshot.ai/v1 for the international platform or https://api.moonshot.cn/v1 for the China platform.'
+    required: false
+    default: 'https://api.moonshot.cn/v1'
   github_token:
     description: 'GitHub token for API access'
     required: false

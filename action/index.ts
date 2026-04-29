@@ -9,6 +9,7 @@ async function run(): Promise<void> {
   try {
     // Get inputs
     const kimiApiKey = core.getInput('kimi_api_key', { required: true });
+    const kimiBaseUrl = core.getInput('kimi_base_url') || undefined;
     const githubToken = core.getInput('github_token');
     const model = core.getInput('model') || 'kimi-k2.5';
     const failOn = (core.getInput('fail_on') || 'critical') as 'critical' | 'warning' | 'never';
@@ -39,7 +40,7 @@ async function run(): Promise<void> {
     config.review.failOn = failOn;
 
     // Create Kimi client
-    const kimi = new KimiClient({ apiKey: kimiApiKey, model });
+    const kimi = new KimiClient({ apiKey: kimiApiKey, model, baseUrl: kimiBaseUrl });
 
     // Run review
     const orchestrator = new ReviewOrchestrator(restOctokit as any, kimi, config);
